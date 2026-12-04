@@ -59,7 +59,7 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
 }
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const srcLink = (s) => s ? `<div class="src">출처: <a href="${s.url}" target="_blank" rel="noopener">${esc(s.title)}</a> (확인 ${D.checked_at})</div>` : "";
+const srcLink = (s) => s ? `<div class="src">출처: <a href="${s.url}" target="_blank" rel="noopener">${esc(s.title)}</a> (확인 ${s.checked || D.checked_at})</div>` : "";
 const country = () => D.countries[state.trip.country];
 const itemById = (id) => D.items.find((i) => i.id === id);
 const dot = (date) => date.replaceAll("-", ".");
@@ -238,10 +238,11 @@ function eventsView() {
   if (!list.length) return "";
   const { departure_date: a, return_date: b = a } = state.trip;
   const md = (x) => x.slice(-5).split("-").map(Number).join("."); // "07-01" → "7.1"
-  const when = (ev) => { const [s, e] = ev.md || ev.dates.find(([s, e]) => s <= b && e >= a); return `${md(s)} ~ ${md(e)}`; };
+  const when = (ev) => { const [s, e] = ev.md || ev.dates.find(([s, e]) => s <= b && e >= a); return s === e ? md(s) : `${md(s)} ~ ${md(e)}`; };
   return `<section class="sheet events" aria-labelledby="ev-title"><h3 id="ev-title">여행 기간에 열리는 행사</h3>
     <ul>${list.map((ev) => `<li><span class="ev-kind k-${ev.kind}">${ev.kind}</span><div><b>${ev.name}</b><small>${when(ev)}</small><p>${ev.note}</p></div></li>`).join("")}</ul>
-    <p class="footnote">날짜는 해마다 조금씩 달라요. 가기 전에 공식 안내에서 꼭 확인하세요.${c.eventsLink ? ` <a href="${c.eventsLink.url}" target="_blank" rel="noopener">${c.eventsLink.title} 보기</a>` : ""}</p></section>`;
+    <p class="footnote">날짜는 해마다 조금씩 달라요. 가기 전에 공식 안내에서 꼭 확인하세요.${c.eventsLink ? ` <a href="${c.eventsLink.url}" target="_blank" rel="noopener">${c.eventsLink.title} 보기</a>` : ""}</p>
+    ${srcList(list.map((ev) => ev.source))}</section>`;
 }
 
 // 할 일을 모두 끝냈을 때 보여 주는 여행 국가 꿀팁 (data.js countries[].tips)
@@ -252,7 +253,15 @@ function tipsView() {
     <ol class="${cls}">${items.map(([t, d], i) => `<li><span class="no" aria-hidden="true">${i + 1}</span><div><b>${t}</b><p>${d}</p></div></li>`).join("")}</ol>`;
   return `<section class="sheet tips" aria-labelledby="tips-title"><h3 id="tips-title">${c.name} 여행 꿀팁</h3>
     <p class="muted">준비는 끝! 떠나기 전에 한 번 읽어 두세요.</p>
-    ${list("생활 꿀팁", c.tips)}${c.manners?.length ? list("이것만은 지켜요 · 예절", c.manners, "manner") : ""}</section>`;
+    ${list("생활 꿀팁", c.tips)}${c.manners?.length ? list("이것만은 지켜요 · 예절", c.manners, "manner") : ""}
+    ${srcList([...c.tips, ...(c.manners || [])].map((x) => x[2]))}</section>`;
+}
+
+// 카드 안 "출처 보기" (같은 주소는 한 번만)
+function srcList(list) {
+  const all = list.flat(Infinity).filter(Boolean);
+  const srcs = all.filter((x, i) => all.findIndex((y) => y.url === x.url) === i);
+  return srcs.length ? `<details class="sources"><summary>출처 보기 (${srcs.length})</summary>${srcs.map(srcLink).join("")}</details>` : "";
 }
 
 function stampsView() {
@@ -464,9 +473,8 @@ function suggestView(q) {
 
 // 출처는 모든 화면에서 페이지 맨 아래 "출처 보기"에 모음 (같은 주소는 한 번만)
 function sourcesFoot(list) {
-  const all = list.flat(Infinity).filter(Boolean); // 규정 하나에 출처가 여러 개(배열)일 수 있음
-  const srcs = all.filter((x, i) => all.findIndex((y) => y.url === x.url) === i);
-  return srcs.length ? `<footer class="page-foot"><details class="sources"><summary>출처 보기 (${srcs.length})</summary>${srcs.map(srcLink).join("")}</details></footer>` : "";
+  const box = srcList(list); // 규정 하나에 출처가 여러 개(배열)일 수 있음
+  return box ? `<footer class="page-foot">${box}</footer>` : "";
 }
 const rulesFoot = (rules) => sourcesFoot(rules.map((r) => r.source));
 
