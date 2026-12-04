@@ -15,16 +15,17 @@ const SRC = {
   jpNarcLaw: { title: "일본 마약 및 향정신약 단속법 별표1 제78호 (코데인 1% 기준)", url: "https://laws.e-gov.go.jp/law/328AC0000000014" },
   jpNarcPermit: { title: "일본 후생노동성 마약단속부 — 마약을 휴대하고 출입국하는 분께", url: "https://www.ncd.mhlw.go.jp/shinsei6.html" },
   cn3c: { title: "중국 민항국 — 3C 없는 보조배터리 국내선 금지", url: "https://www.caac.gov.cn/XWZX/MHYW/202506/t20250626_227805.html" },
-  cnVisa: { title: "주중 한국대사관 — 비자면제 연장", url: "https://www.mofa.go.kr/cn-ko/brd/m_1237/view.do?seq=1348046" },
+  cnVisa: { title: "주중 한국대사관 — 비자면제 연장", url: "https://www.mofa.go.kr/cn-ko/brd/m_1237/view.do?seq=1348046", checked: "2026-12-04" },
   cnEmerg: { title: "주중 한국대사관 — 공공서비스 전화번호", url: "https://overseas.mofa.go.kr/cn-ko/brd/m_1277/view.do?seq=1119543" },
   safety: { title: "외교부 해외안전여행", url: "https://www.0404.go.kr" },
   jpAlert: { title: "외교부 해외안전여행 — 일본 여행경보", url: "https://www.0404.go.kr/ntnSafetyInfo/183/detail" },
-  vnAlert: { title: "외교부 해외안전여행 — 베트남 여행경보", url: "https://www.0404.go.kr/ntnSafetyInfo/86/detail" },
-  cnAlert: { title: "외교부 해외안전여행 — 중국 여행경보", url: "https://www.0404.go.kr/ntnSafetyInfo/189/detail" },
-  jpVjw: { title: "일본 디지털청 — Visit Japan Web (입국·세관 온라인 등록)", url: "https://services.digital.go.jp/ko/visit-japan-web/" },
+  vnAlert: { title: "외교부 해외안전여행 — 베트남 여행경보", url: "https://www.0404.go.kr/ntnSafetyInfo/86/detail", checked: "2026-12-04" },
+  cnAlert: { title: "외교부 해외안전여행 — 중국 여행경보", url: "https://www.0404.go.kr/ntnSafetyInfo/189/detail", checked: "2026-12-04" },
+  jpVjw: { title: "일본 디지털청 — Visit Japan Web (입국·세관 온라인 등록)", url: "https://services.digital.go.jp/ko/visit-japan-web/", checked: "2026-12-04" },
+  jpVjwGuide: { title: "일본 디지털청 — Visit Japan Web 이용 방법", url: "https://services.digital.go.jp/ko/visit-japan-web/guide/", checked: "2026-12-04" },
   cnArrival: { title: "주미 중국대사관 — 중국 국가이민관리국 온라인 입국카드 안내", url: "https://us.china-embassy.gov.cn/eng/lsfw/zj/notice/202512/t20251203_11765346.htm" },
   visaFree: { title: "외교부 해외안전여행 — 사증면제 (2026.9월 기준)", url: "https://www.0404.go.kr/bbs/contsPst/MST0000000000113/13/detail" },
-  vnPower: { title: "베트남 관광청 — Plan your trip (Power plugs)", url: "https://vietnam.travel/node/26" },
+  vnPower: { title: "베트남 관광청 — Plan your trip (Power plugs)", url: "https://vietnam.travel/node/26", checked: "2026-12-04" },
   cnPower: { title: "중국 민항국(CAAC) — Electricity", url: "http://www.caac.gov.cn/big5/www.caac.gov.cn/ZTZL/RDZT/YTHYWZ/CHRY/SHZN/Electricity/index.html" },
   avsec: { title: "항공보안365(국토교통부) — 기내 반입금지 물품 검색", url: "https://www.avsec365.or.kr/avsc/airsforbid/categoryCabin.do" },
   icnDepart: { title: "인천공항 — 출국절차 (탑승위치와 게이트 번호)", url: "https://www.airport.kr/ap_ko/886/subview.do" },
@@ -211,6 +212,8 @@ const STAMP_DATA = {
       entry: { text: "한국 일반여권은 비자 없이 90일까지 머물 수 있어요. 일정이 이보다 길면 주한 일본대사관에 비자를 문의하세요.", source: SRC.visaFree },
       // 단계 할 일 뒤에 붙는 나라별 할 일
       todos: { entry: [{ text: "Visit Japan Web에 입국·세관 정보 미리 등록하기", source: SRC.jpVjw }] },
+      // 단계 FAQ 뒤에 붙는 나라별 FAQ [질문, 답, 출처]
+      faq: { arrival: [["입국심사 때 뭘 보여 줘요?", "여권과 함께, Visit Japan Web에 미리 등록했다면 2차원 코드를 보여 줘요. 등록할 때 여권과 항공권 정보가 필요해요.", [SRC.jpVjw, SRC.jpVjwGuide]]] },
       rules: [
         { items: ["meat_product"], level: "banned", message: "고기가 든 제품은 가공품·면세품이라도 일본에 가져갈 수 없어요. 고기 스프가 든 라면도 포함돼요. 위반 시 300만 엔 이하 벌금 또는 3년 이하 징역.", source: SRC.jpMeat },
         { items: ["medicine", "liquid_medicine"], level: "declare", message: "처방약은 1개월분, 그 밖의 약은 2개월분까지 가져갈 수 있어요. 1개월분을 넘거나 주사제면 처방전 사본 등 증빙을 챙기세요.", source: SRC.jpCustomsMed },
@@ -247,6 +250,7 @@ const STAMP_DATA = {
     vn: {
       name: "베트남", flag: "🇻🇳", alert: SRC.vnAlert,
       entry: { text: "한국 일반여권은 비자 없이 45일까지 머물 수 있어요. 일정이 이보다 길면 주한 베트남대사관에 비자를 문의하세요.", source: SRC.visaFree },
+      faq: { arrival: [["입국심사 때 뭘 준비해요?", "관광객은 확정된 출국 항공권 예약을 가지고 있어야 해요. 여권은 입국일부터 6개월 넘게 남아 있어야 해요.", SRC.vnAlert]] },
       rules: [
         { items: ["e_cigarette"], level: "banned", message: "베트남은 전자담배·가열담배의 수입·보관·사용을 금지해요. 갖고만 있어도 압수될 수 있고, 사용하면 300만~500만 동 벌금이에요.", source: SRC.vnVape },
       ],
@@ -276,6 +280,7 @@ const STAMP_DATA = {
       name: "중국", flag: "🇨🇳", alert: SRC.cnAlert,
       entry: { text: "한국 일반여권은 2026-12-31까지 30일 이내 무비자 입국 가능 (관광·비즈니스·친지 방문·경유·교류). 귀국 항공권과 숙소 정보를 준비하세요.", source: SRC.cnVisa },
       todos: { entry: [{ text: "온라인 입국카드 미리 작성하기 (공항에서 종이로도 쓸 수 있어요)", source: SRC.cnArrival }] },
+      faq: { arrival: [["입국심사 때 뭘 준비해요?", "무비자로 들어가면 입국 목적·머무는 기간을 보여 줄 자료, 귀국(또는 제3국행) 항공권, 중국 안 연락처(호텔 등), 자세한 일정을 준비하세요.", SRC.cnVisa]] },
       rules: [
         { items: ["meat_product"], level: "banned", message: "생고기·익힌 고기와 그 제품은 중국에 가지고 들어갈 수 없어요.", source: SRC.cnFood },
         { items: ["fresh_fruit"], level: "banned", message: "신선한 과일·채소는 중국에 가지고 들어갈 수 없어요.", source: SRC.cnFood },
@@ -343,7 +348,7 @@ const STAMP_DATA = {
     { id: "arrival", title: "도착 국가 입국", start: 0, during: true, summary: "입국심사를 받고 짐을 찾아 세관을 지나요.",
       todos: ["입국심사 받기", "수하물 찾기", "세관 통과하기"],
       mistakes: ["반입 금지 음식을 신고하지 않기"],
-      faq: [["입국심사에서 뭘 물어봐요?", "보통 방문 목적, 머무는 기간, 숙소를 물어봐요."]] },
+      faq: [] }, // 입국심사 FAQ는 나라마다 다름 (countries[].faq.arrival)
     { id: "local", title: "현지 도착 후", start: 0, during: true, summary: "숙소까지 이동하고 연락 수단을 준비해요.",
       todos: ["공항에서 숙소 가는 방법 확인하기", "현지 전압·플러그 확인하기"],
       mistakes: ["어댑터 없이 충전기만 챙기기"],

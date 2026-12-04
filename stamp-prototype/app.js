@@ -174,6 +174,8 @@ function calUpdate(open, focusSel) {
 
 // 단계 할 일 + 나라별 할 일 (data.js countries[].todos), 글자만 있거나 { text, source }
 const stepTodos = (s) => [...s.todos, ...(country().todos?.[s.id] || [])].map((t) => typeof t === "string" ? { text: t } : t);
+// 단계 FAQ + 나라별 FAQ (data.js countries[].faq), [질문, 답, "alert" 또는 출처]
+const stepFaq = (s) => [...s.faq, ...(country().faq?.[s.id] || [])];
 function stepDone(s) { return (state.steps_done?.[s.id] || []).length >= stepTodos(s).length; }
 // 진행 막대만 보임, 화면 낭독기는 "n / 전체"를 읽음
 const progView = (n, all) => `<div class="todo-prog" role="progressbar" aria-label="할 일 진행" aria-valuemin="0" aria-valuemax="${all}" aria-valuenow="${n}"><div class="bar"><i style="width:${n / all * 100}%"></i></div></div>`;
@@ -357,7 +359,7 @@ function gateView() {
 function stepSources(s) {
   const c = country();
   const by = { gate: D.airports[airportId()].sources, entry: [c.entry?.source], power: [c.info.source], calls: [c.emergencySource] };
-  const all = [...(by[s.info] || []), ...(s.links || []), ...stepTodos(s).map((t) => t.source)].filter(Boolean);
+  const all = [...(by[s.info] || []), ...(s.links || []), ...stepTodos(s).map((t) => t.source), ...stepFaq(s).map((f) => f[2])].flat().filter((x) => x?.url);
   return all.filter((x, i) => all.findIndex((y) => y.url === x.url) === i);
 }
 
@@ -392,7 +394,7 @@ function stepView(id) {
         <span class="gi-txt"><b>물건 확인하기</b><small>이름이나 사진으로 가져가도 되는지 확인해요</small></span>
         <svg class="gi-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}
       <details class="mistakes"><summary>자주 하는 실수</summary><ul>${s.mistakes.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></details>
-      ${s.faq.map(([q, a, link]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p>${link === "alert" ? alertLink(country()) : ""}</details>`).join("")}
+      ${stepFaq(s).map(([q, a, link]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p>${link === "alert" ? alertLink(country()) : ""}</details>`).join("")}
 </div>
     <div class="pager">
       ${i > 0 ? `<button class="ghost" data-step="${D.steps[i - 1].id}"><small>이전 ${i}단계</small>${D.steps[i - 1].title}</button>` : "<span></span>"}
